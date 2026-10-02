@@ -3,6 +3,7 @@ const cors = require("cors");
 require("dotenv").config();
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
+const emergencyRoutes = require("./routes/emergencyRoutes");
 
 
 const app = express();
@@ -11,6 +12,7 @@ connectDB();
 app.use(cors());
 app.use(express.json());
 app.use("/api/auth", authRoutes);
+app.use("/api/emergency", emergencyRoutes);
 
 app.get("/", (req, res) => {
     res.json({
