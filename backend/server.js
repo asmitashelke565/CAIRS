@@ -1,24 +1,39 @@
 const express = require("express");
-const cors = require("cors");
+const mongoose = require("mongoose");
 require("dotenv").config();
-const connectDB = require("./config/db");
-const authRoutes = require("./routes/authRoutes");
-const emergencyRoutes = require("./routes/emergencyRoutes");
-
 
 const app = express();
-connectDB();
 
-app.use(cors());
+// ==================== MIDDLEWARE ====================
+
 app.use(express.json());
-app.use("/api/auth", authRoutes);
-app.use("/api/emergency", emergencyRoutes);
+app.use(express.urlencoded({ extended: true }));
+
+// ==================== TEST ROUTE ====================
+
+app.get("/test", (req, res) => {
+    res.status(200).send("CAIR Backend is working!");
+});
+
+// ==================== HOME ROUTE ====================
 
 app.get("/", (req, res) => {
-    res.json({
-        message: "CAIR Backend is running successfully 🚨"
-    });
+    res.status(200).send("CAIR Backend is running!");
 });
+
+// ==================== MONGODB CONNECTION ====================
+
+mongoose
+    .connect(process.env.MONGO_URI)
+    .then(() => {
+        console.log("MongoDB connected successfully ✅");
+    })
+    .catch((error) => {
+        console.error("MongoDB connection failed ❌");
+        console.error(error.message);
+    });
+
+// ==================== SERVER ====================
 
 const PORT = process.env.PORT || 5000;
 

@@ -1,0 +1,394 @@
+* {
+  box-sizing: border-box;
+}
+
+.risk-map-page {
+  min-height: 100vh;
+  background: #f4f9f8;
+  padding: 20px;
+  padding-bottom: 90px;
+  font-family: Arial, sans-serif;
+  color: #173b4d;
+}
+
+/* Header */
+
+.risk-map-header {
+  max-width: 700px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.risk-back-button {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  color: #174c63;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.risk-map-header h1 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.risk-map-header p {
+  margin: 4px 0 0;
+  color: #718792;
+  font-size: 13px;
+}
+
+/* Map */
+
+.map-card {
+  max-width: 700px;
+  margin: auto;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0, 50, 70, 0.08);
+}
+
+.fake-map {
+  height: 390px;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(25deg, transparent 46%, #d8dee0 47%, #d8dee0 50%, transparent 51%),
+    linear-gradient(155deg, transparent 46%, #d8dee0 47%, #d8dee0 50%, transparent 51%),
+    linear-gradient(90deg, transparent 48%, #e1e5e6 49%, #e1e5e6 51%, transparent 52%),
+    #e9f0ea;
+}
+
+/* Map roads */
+
+.fake-map::before {
+  content: "";
+  position: absolute;
+  width: 130%;
+  height: 35px;
+  background: #ffffff;
+  transform: rotate(-18deg);
+  top: 45%;
+  left: -15%;
+  box-shadow: 0 0 0 2px #d8dee0;
+}
+
+.fake-map::after {
+  content: "";
+  position: absolute;
+  width: 130%;
+  height: 28px;
+  background: #ffffff;
+  transform: rotate(25deg);
+  top: 58%;
+  left: -15%;
+  box-shadow: 0 0 0 2px #d8dee0;
+}
+
+/* Markers */
+
+.risk-marker {
+  position: absolute;
+  z-index: 5;
+  font-size: 30px;
+}
+
+.marker-1 {
+  top: 20%;
+  left: 25%;
+}
+
+.marker-2 {
+  top: 30%;
+  right: 20%;
+}
+
+.marker-3 {
+  top: 62%;
+  left: 18%;
+}
+
+.marker-4 {
+  bottom: 15%;
+  right: 28%;
+}
+
+.marker-5 {
+  top: 18%;
+  right: 40%;
+}
+
+.marker-6 {
+  bottom: 28%;
+  left: 45%;
+}
+
+.risk-marker.high {
+  filter: hue-rotate(320deg);
+}
+
+.risk-marker.medium {
+  filter: hue-rotate(5deg);
+}
+
+.risk-marker.low {
+  filter: hue-rotate(90deg);
+}
+
+/* Current location */
+
+.current-location {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.location-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #1683ff;
+  border: 4px solid white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.location-pulse {
+  position: absolute;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: rgba(22, 131, 255, 0.2);
+  top: -17px;
+  left: -17px;
+}
+
+.map-city {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  background: white;
+  padding: 7px 16px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+
+/* Legend */
+
+.map-legend {
+  padding: 15px;
+  display: flex;
+  justify-content: space-around;
+  font-size: 12px;
+}
+
+.map-legend div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot,
+.area-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.low {
+  background: #16a34a;
+}
+
+.medium {
+  background: #f59e0b;
+}
+
+.high {
+  background: #dc2626;
+}
+
+/* Location Card */
+
+.location-info-card {
+  max-width: 700px;
+  margin: 18px auto;
+  background: white;
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 5px 20px rgba(0, 50, 70, 0.08);
+}
+
+.location-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background: #e9f8f3;
+  color: #087f68;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.location-details {
+  flex: 1;
+}
+
+.location-details h3 {
+  margin: 0 0 5px;
+  font-size: 16px;
+}
+
+.location-details p {
+  margin: 0;
+  color: #718792;
+  font-size: 13px;
+}
+
+.navigate-button {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: #087f68;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Risk Level */
+
+.risk-level-card {
+  max-width: 700px;
+  margin: 18px auto;
+  padding: 20px;
+  border-radius: 18px;
+  background: #fff1f1;
+  border: 1px solid #ffd5d5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.risk-level-card p {
+  margin: 0 0 5px;
+  color: #718792;
+  font-size: 13px;
+}
+
+.risk-level-card h2 {
+  margin: 0;
+  color: #dc2626;
+}
+
+.risk-warning {
+  font-size: 34px;
+}
+
+/* Risk Areas */
+
+.risk-area-card {
+  max-width: 700px;
+  margin: 18px auto;
+  background: white;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 5px 20px rgba(0, 50, 70, 0.08);
+}
+
+.risk-area-card h2 {
+  margin: 0 0 15px;
+  font-size: 19px;
+}
+
+.risk-area-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf1f2;
+}
+
+.risk-area-item:last-child {
+  border-bottom: none;
+}
+
+.risk-area-item strong {
+  font-size: 14px;
+}
+
+.risk-area-item p {
+  margin: 4px 0 0;
+  color: #718792;
+  font-size: 12px;
+}
+
+/* Bottom Navigation */
+
+.bottom-navigation {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(700px, 100%);
+  background: white;
+  border-top: 1px solid #e6eeee;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 5px;
+  z-index: 50;
+}
+
+.bottom-navigation button {
+  border: none;
+  background: none;
+  color: #718792;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.bottom-navigation button.active {
+  color: #087f68;
+  font-weight: 700;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .risk-map-page {
+    padding: 14px;
+    padding-bottom: 85px;
+  }
+
+  .fake-map {
+    height: 330px;
+  }
+
+  .risk-map-header h1 {
+    font-size: 22px;
+  }
+
+  .map-legend {
+    font-size: 11px;
+  }
+}

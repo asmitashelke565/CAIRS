@@ -13,10 +13,12 @@ import {
 import "../styles/Dashboard.css";
 
 function Dashboard() {
-    const user = JSON.parse(localStorage.getItem("cairUser"));
+    const storedUser = localStorage.getItem("cairUser");
+    const user = storedUser ? JSON.parse(storedUser) : {};
 
     const handleLogout = () => {
         localStorage.removeItem("cairUser");
+        localStorage.removeItem("cairToken");
         window.location.href = "/login";
     };
 
@@ -26,10 +28,15 @@ function Dashboard() {
             {/* Header */}
             <header className="dashboard-header">
                 <div>
-                    <p className="welcome-small">Good Morning 👋</p>
+                    <p className="welcome-small">
+                        Good Morning 👋
+                    </p>
 
                     <h1>
-                        {user?.name || "User"}
+                        {user?.name ||
+                            user?.fullName ||
+                            user?.username ||
+                            "User"}
                     </h1>
 
                     <div className="location">
@@ -52,6 +59,7 @@ function Dashboard() {
             <section className="risk-card">
 
                 <div className="risk-top">
+
                     <div>
                         <p className="section-label">
                             OVERALL ROAD RISK
@@ -67,6 +75,7 @@ function Dashboard() {
                     <div className="risk-icon">
                         <ShieldAlert size={30} />
                     </div>
+
                 </div>
 
                 <div className="risk-bar">
@@ -85,6 +94,7 @@ function Dashboard() {
             <section className="status-grid">
 
                 <div className="status-card">
+
                     <CloudRain size={25} />
 
                     <span>Weather</span>
@@ -92,10 +102,12 @@ function Dashboard() {
                     <strong>Clear</strong>
 
                     <small>28°C</small>
+
                 </div>
 
 
                 <div className="status-card">
+
                     <Car size={25} />
 
                     <span>Traffic</span>
@@ -103,10 +115,12 @@ function Dashboard() {
                     <strong>Normal</strong>
 
                     <small>Low congestion</small>
+
                 </div>
 
 
                 <div className="status-card">
+
                     <Navigation size={25} />
 
                     <span>Road</span>
@@ -114,6 +128,7 @@ function Dashboard() {
                     <strong>Good</strong>
 
                     <small>Road condition</small>
+
                 </div>
 
             </section>
@@ -126,62 +141,90 @@ function Dashboard() {
 
             <section className="action-grid">
 
+                {/* Road Risk */}
                 <button
                     className="action-card risk-action"
                     onClick={() => {
-                        window.location.href = "/risk";
+                        window.location.href =
+                            "/risk-prediction";
                     }}
                 >
                     <ShieldAlert size={28} />
 
                     <div>
-                        <strong>Check Road Risk</strong>
-                        <span>Analyze your route</span>
+                        <strong>
+                            Check Road Risk
+                        </strong>
+
+                        <span>
+                            Analyze your route
+                        </span>
                     </div>
                 </button>
 
 
+                {/* SOS */}
                 <button
                     className="action-card sos-action"
                     onClick={() => {
-                        window.location.href = "/sos";
+                        window.location.href =
+                            "/sos";
                     }}
                 >
                     <Phone size={28} />
 
                     <div>
-                        <strong>SOS Emergency</strong>
-                        <span>Get immediate help</span>
+                        <strong>
+                            SOS Emergency
+                        </strong>
+
+                        <span>
+                            Get immediate help
+                        </span>
                     </div>
                 </button>
 
 
+                {/* Hospital */}
                 <button
                     className="action-card"
                     onClick={() => {
-                        window.location.href = "/hospitals";
+                        window.location.href =
+                            "/hospitals";
                     }}
                 >
                     <Hospital size={28} />
 
                     <div>
-                        <strong>Find Hospital</strong>
-                        <span>Nearby emergency care</span>
+                        <strong>
+                            Find Hospital
+                        </strong>
+
+                        <span>
+                            Nearby emergency care
+                        </span>
                     </div>
                 </button>
 
 
+                {/* Risk Map */}
                 <button
                     className="action-card"
                     onClick={() => {
-                        window.location.href = "/map";
+                        window.location.href =
+                            "/risk-map";
                     }}
                 >
                     <MapPin size={28} />
 
                     <div>
-                        <strong>View Map</strong>
-                        <span>Risk zones & locations</span>
+                        <strong>
+                            View Risk Map
+                        </strong>
+
+                        <span>
+                            Risk zones & locations
+                        </span>
                     </div>
                 </button>
 
@@ -196,7 +239,9 @@ function Dashboard() {
                 </div>
 
                 <div>
-                    <strong>Emergency Response</strong>
+                    <strong>
+                        Emergency Response
+                    </strong>
 
                     <p>
                         Need immediate assistance?
@@ -205,7 +250,8 @@ function Dashboard() {
 
                 <button
                     onClick={() => {
-                        window.location.href = "/sos";
+                        window.location.href =
+                            "/sos";
                     }}
                 >
                     SOS
@@ -217,32 +263,42 @@ function Dashboard() {
             {/* Bottom Navigation */}
             <nav className="bottom-nav">
 
+                {/* Home */}
                 <button className="active">
                     <Navigation size={21} />
                     <span>Home</span>
                 </button>
 
+
+                {/* Risk Map */}
                 <button
                     onClick={() => {
-                        window.location.href = "/map";
+                        window.location.href =
+                            "/risk-map";
                     }}
                 >
                     <MapPin size={21} />
                     <span>Map</span>
                 </button>
 
+
+                {/* Hospitals */}
                 <button
                     onClick={() => {
-                        window.location.href = "/hospitals";
+                        window.location.href =
+                            "/hospitals";
                     }}
                 >
                     <Hospital size={21} />
                     <span>Hospitals</span>
                 </button>
 
+
+                {/* Emergency */}
                 <button
                     onClick={() => {
-                        window.location.href = "/sos";
+                        window.location.href =
+                            "/sos";
                     }}
                 >
                     <Phone size={21} />

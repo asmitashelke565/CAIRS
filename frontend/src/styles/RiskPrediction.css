@@ -1,0 +1,208 @@
+.risk-prediction-page {
+  min-height: 100vh;
+  padding: 24px;
+  padding-bottom: 40px;
+  background: #f5f7fb;
+  font-family: Arial, sans-serif;
+}
+
+/* Header */
+.prediction-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.prediction-back {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.prediction-header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.prediction-header p {
+  margin: 5px 0 0;
+  color: #777;
+  font-size: 14px;
+}
+
+/* Location */
+.prediction-location-card {
+  background: white;
+  padding: 18px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+}
+
+.prediction-location-card svg {
+  color: #2563eb;
+}
+
+.prediction-location-card span {
+  display: block;
+  color: #888;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.prediction-location-card strong {
+  font-size: 16px;
+}
+
+/* Risk Factors */
+.risk-factors-card {
+  background: white;
+  padding: 22px;
+  border-radius: 20px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+}
+
+.risk-factors-card h2 {
+  margin: 0 0 18px;
+  font-size: 20px;
+}
+
+.risk-factor {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.risk-factor:last-child {
+  border-bottom: none;
+}
+
+.factor-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background: #eef3ff;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.risk-factor strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.risk-factor p {
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+}
+
+/* Check Button */
+.check-risk-button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 16px;
+  border: none;
+  border-radius: 14px;
+  background: #2563eb;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.check-risk-button:hover {
+  opacity: 0.9;
+}
+
+/* Risk Result */
+.prediction-result {
+  margin-top: 20px;
+  padding: 22px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.prediction-result span {
+  display: block;
+  font-size: 13px;
+}
+
+.prediction-result h2 {
+  margin: 4px 0 0;
+  font-size: 26px;
+}
+
+/* LOW */
+.prediction-result.low {
+  background: green;
+  color: #000000;
+}
+
+/* MEDIUM */
+.prediction-result.medium {
+  background: yellow;
+  color: #000000;
+}
+
+/* HIGH */
+.prediction-result.high {
+  background: #fee2e2;
+  color: red;
+}
+
+/* Make all result text black */
+.prediction-result.low h2,
+.prediction-result.low span,
+.prediction-result.medium h2,
+.prediction-result.medium span,
+.prediction-result.high h2,
+.prediction-result.high span {
+  color: #000000;
+}
+
+/* Information */
+.prediction-info {
+  background: white;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 18px;
+}
+
+.prediction-info h3 {
+  margin-top: 0;
+}
+
+.prediction-info p {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .risk-prediction-page {
+    padding: 18px;
+  }
+
+  .prediction-header h1 {
+    font-size: 21px;
+  }
+}
