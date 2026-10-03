@@ -1,0 +1,225 @@
+* {
+  box-sizing: border-box;
+}
+
+.sos-page {
+  min-height: 100vh;
+  background: #f4f9f8;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  color: #173b4d;
+}
+
+.sos-header {
+  max-width: 700px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.back-button {
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  color: #174c63;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.sos-header h1 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.sos-header p {
+  margin: 4px 0 0;
+  color: #718792;
+  font-size: 13px;
+}
+
+.emergency-card,
+.location-card,
+.send-sos-card,
+.info-card {
+  max-width: 700px;
+  margin: 0 auto 18px;
+  background: white;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 5px 20px rgba(0, 50, 70, 0.08);
+}
+
+.emergency-card {
+  text-align: center;
+}
+
+.ambulance-icon {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #fff0f0;
+  color: #d62828;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emergency-card h2 {
+  margin: 5px 0 8px;
+}
+
+.emergency-card p {
+  color: #718792;
+  font-size: 14px;
+}
+
+.call-button {
+  margin-top: 18px;
+  width: 100%;
+  min-height: 50px;
+  border-radius: 12px;
+  background: #d62828;
+  color: white;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #087f68;
+  margin-bottom: 18px;
+}
+
+.section-title h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.location-status {
+  min-height: 65px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #f2f8f7;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #58727d;
+  font-size: 14px;
+}
+
+.location-status strong {
+  color: #087f68;
+}
+
+.location-status p {
+  margin: 5px 0 0;
+  line-height: 1.5;
+}
+
+.location-button {
+  margin-top: 15px;
+  width: 100%;
+  height: 48px;
+  border: 1px solid #087f68;
+  border-radius: 12px;
+  background: white;
+  color: #087f68;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.location-button:hover {
+  background: #effaf7;
+}
+
+.send-sos-card {
+  border: 2px solid #ffe0e0;
+}
+
+.send-sos-card > p {
+  color: #718792;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.send-sos-button {
+  margin-top: 12px;
+  width: 100%;
+  height: 54px;
+  border: none;
+  border-radius: 14px;
+  background: #d62828;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.send-sos-button:hover {
+  background: #b91f1f;
+}
+
+.send-sos-button:disabled {
+  background: #c9c9c9;
+  cursor: not-allowed;
+}
+
+.sos-message {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #eef8f4;
+  color: #087f68;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.info-card h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.info-card p {
+  margin: 0;
+  color: #718792;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .sos-page {
+    padding: 14px;
+  }
+
+  .emergency-card,
+  .location-card,
+  .send-sos-card,
+  .info-card {
+    padding: 18px;
+  }
+
+  .sos-header h1 {
+    font-size: 22px;
+  }
+}
