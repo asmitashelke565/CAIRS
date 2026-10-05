@@ -10,6 +10,8 @@ import RiskPrediction from "./pages/RiskPrediction";
 import Profile from "./pages/Profile";
 import Hospital from "./pages/Hospital";
 import AdminEmergency from "./pages/AdminEmergency";
+import VehicleDetails from "./pages/VehicleDetails";
+import EmergencyContacts from "./pages/EmergencyContacts";
 
 function App() {
     return (
@@ -69,7 +71,14 @@ function App() {
                     path="/hospitals"
                     element={<Hospital />}
                 />
-
+                <Route
+    path="/vehicle-details"
+    element={<VehicleDetails />}
+/>
+<Route
+    path="/emergency-contacts"
+    element={<EmergencyContacts />}
+/>
                 {/* Admin Emergency */}
                 <Route
                     path="/admin/emergency"
@@ -77,6 +86,7 @@ function App() {
                 />
 
             </Routes>
+            
 
         </BrowserRouter>
     );

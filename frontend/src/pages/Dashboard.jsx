@@ -8,6 +8,7 @@ import {
     Navigation,
     Phone,
     LogOut,
+    User,
 } from "lucide-react";
 
 import "../styles/Dashboard.css";
@@ -262,6 +263,14 @@ function Dashboard() {
 
             {/* Bottom Navigation */}
             <nav className="bottom-nav">
+                <button
+    onClick={() => {
+        window.location.href = "/profile";
+    }}
+>
+    <User size={21} />
+    <span>Profile</span>
+</button>
 
                 {/* Home */}
                 <button className="active">

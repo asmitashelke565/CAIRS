@@ -5,6 +5,7 @@ require("dotenv").config();
 
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
+const contactRoutes = require("./routes/contactRoutes");
 
 const emergencyRoutes = require("./routes/emergencyRoutes");
 const hospitalRoutes = require("./routes/hospitalRoutes");
@@ -20,6 +21,7 @@ connectDB();
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
 
 // ==================== TEST ROUTE ====================
 
@@ -38,6 +40,7 @@ app.get("/", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/emergency", emergencyRoutes);
 app.use("/api/hospital", hospitalRoutes);
+app.use("/api/contacts", contactRoutes);
 
 // ==================== SERVER ====================
 
