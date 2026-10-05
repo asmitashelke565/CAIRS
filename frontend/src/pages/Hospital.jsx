@@ -1,778 +1,750 @@
-import React, { useEffect, useState } from "react";
-
-import {
-    ArrowLeft,
-    Hospital as HospitalIcon,
-    MapPin,
-    Phone,
-    Navigation,
-    Home,
-    Map,
-    Siren,
-    Search,
-    Loader2,
-} from "lucide-react";
-
-import "../styles/Hospital.css";
+import { useState } from "react";
 
 function Hospital() {
-
+    const [location, setLocation] = useState(null);
     const [hospitals, setHospitals] = useState([]);
-    const [filteredHospitals, setFilteredHospitals] = useState([]);
-
-    const [search, setSearch] = useState("");
-    const [district, setDistrict] = useState("All");
-
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(false);
+    const [locationLoading, setLocationLoading] = useState(false);
     const [error, setError] = useState("");
 
-    /*
-        Maharashtra bounding box
-
-        south, west, north, east
-    */
-    const MAHARASHTRA_BBOX =
-        "15.6,72.5,22.1,80.9";
-
-
-    useEffect(() => {
-        fetchHospitals();
-    }, []);
-
-
-    const fetchHospitals = async () => {
-
-        setLoading(true);
+    const getNearbyHospitals = () => {
+        setLocationLoading(true);
+        setLoading(false);
         setError("");
+        setHospitals([]);
 
-        try {
-
-            const query = `
-                [out:json][timeout:60];
-
-                area["ISO3166-2"="IN-MH"]->.maharashtra;
-
-                (
-                    nwr["amenity"="hospital"](area.maharashtra);
-                    nwr["healthcare"="hospital"](area.maharashtra);
-                    nwr["amenity"="clinic"](area.maharashtra);
-                );
-
-                out center tags;
-            `;
-
-            const response = await fetch(
-                "https://overpass-api.de/api/interpreter",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type":
-                            "application/x-www-form-urlencoded",
-                    },
-                    body:
-                        "data=" +
-                        encodeURIComponent(query),
-                }
-            );
-
-
-            if (!response.ok) {
-                throw new Error(
-                    "Hospital data could not be loaded"
-                );
-            }
-
-
-            const data = await response.json();
-
-
-            const hospitalData =
-                data.elements
-                    .filter(
-                        (item) =>
-                            item.tags &&
-                            item.tags.name
-                    )
-                    .map((item) => {
-
-                        const lat =
-                            item.lat ||
-                            item.center?.lat;
-
-                        const lon =
-                            item.lon ||
-                            item.center?.lon;
-
-                        return {
-                            id: item.id,
-
-                            name:
-                                item.tags.name,
-
-                            district:
-                                item.tags["addr:district"] ||
-                                item.tags["addr:city"] ||
-                                item.tags["addr:town"] ||
-                                item.tags["addr:suburb"] ||
-                                "Maharashtra",
-
-                            city:
-                                item.tags["addr:city"] ||
-                                item.tags["addr:town"] ||
-                                "",
-
-                            address:
-                                [
-                                    item.tags["addr:housenumber"],
-                                    item.tags["addr:street"],
-                                    item.tags["addr:locality"],
-                                    item.tags["addr:city"],
-                                    item.tags["addr:postcode"],
-                                ]
-                                    .filter(Boolean)
-                                    .join(", ") ||
-                                "Address not available",
-
-                            phone:
-                                item.tags.phone ||
-                                item.tags["contact:phone"] ||
-                                "",
-
-                            website:
-                                item.tags.website ||
-                                item.tags["contact:website"] ||
-                                "",
-
-                            type:
-                                item.tags["amenity"] ||
-                                item.tags["healthcare"] ||
-                                "Hospital",
-
-                            latitude: lat,
-                            longitude: lon,
-                        };
-                    });
-
-
-            /*
-                Remove duplicate hospital names
-            */
-            const uniqueHospitals = [];
-
-            const names = new Set();
-
-            hospitalData.forEach((hospital) => {
-
-                const key =
-                    hospital.name
-                        .trim()
-                        .toLowerCase();
-
-                if (!names.has(key)) {
-
-                    names.add(key);
-
-                    uniqueHospitals.push(
-                        hospital
-                    );
-                }
-            });
-
-
-            uniqueHospitals.sort(
-                (a, b) =>
-                    a.name.localeCompare(
-                        b.name
-                    )
-            );
-
-
-            setHospitals(
-                uniqueHospitals
-            );
-
-            setFilteredHospitals(
-                uniqueHospitals
-            );
-
-        } catch (err) {
-
-            console.error(
-                "Hospital loading error:",
-                err
-            );
-
+        if (!navigator.geolocation) {
             setError(
-                "Hospital data load होत नाही. Internet connection check करा."
+                "Your browser does not support location services."
             );
-
-        } finally {
-
-            setLoading(false);
-
-        }
-    };
-
-
-    /*
-        District list
-    */
-    const districts = [
-        "All",
-        "Ahmednagar",
-        "Akola",
-        "Amravati",
-        "Aurangabad",
-        "Beed",
-        "Bhandara",
-        "Buldhana",
-        "Chandrapur",
-        "Dhule",
-        "Gadchiroli",
-        "Gondia",
-        "Hingoli",
-        "Jalgaon",
-        "Jalna",
-        "Kolhapur",
-        "Latur",
-        "Mumbai",
-        "Nagpur",
-        "Nanded",
-        "Nandurbar",
-        "Nashik",
-        "Osmanabad",
-        "Palghar",
-        "Parbhani",
-        "Pune",
-        "Raigad",
-        "Ratnagiri",
-        "Sangli",
-        "Satara",
-        "Sindhudurg",
-        "Solapur",
-        "Thane",
-        "Wardha",
-        "Washim",
-        "Yavatmal",
-    ];
-
-
-    /*
-        Search + District filter
-    */
-    useEffect(() => {
-
-        let result = [...hospitals];
-
-
-        if (district !== "All") {
-
-            result =
-                result.filter((hospital) =>
-                    hospital.district
-                        .toLowerCase()
-                        .includes(
-                            district.toLowerCase()
-                        )
-                );
-        }
-
-
-        if (search.trim() !== "") {
-
-            const searchText =
-                search
-                    .toLowerCase()
-                    .trim();
-
-            result =
-                result.filter(
-                    (hospital) =>
-                        hospital.name
-                            .toLowerCase()
-                            .includes(
-                                searchText
-                            ) ||
-
-                        hospital.city
-                            .toLowerCase()
-                            .includes(
-                                searchText
-                            ) ||
-
-                        hospital.district
-                            .toLowerCase()
-                            .includes(
-                                searchText
-                            ) ||
-
-                        hospital.address
-                            .toLowerCase()
-                            .includes(
-                                searchText
-                            )
-                );
-        }
-
-
-        setFilteredHospitals(
-            result
-        );
-
-    }, [
-        search,
-        district,
-        hospitals,
-    ]);
-
-
-    /*
-        Call hospital
-    */
-    const callHospital = (phone) => {
-
-        if (!phone) {
-
-            alert(
-                "या hospital चा phone number उपलब्ध नाही."
-            );
-
+            setLocationLoading(false);
             return;
         }
 
-        window.location.href =
-            `tel:${phone}`;
-    };
+        navigator.geolocation.getCurrentPosition(
+            async (position) => {
+                const latitude = position.coords.latitude;
+                const longitude = position.coords.longitude;
 
+                setLocation({
+                    latitude,
+                    longitude,
+                });
 
-    /*
-        Open Google Maps
-    */
-    const openMap = (hospital) => {
+                setLocationLoading(false);
+                setLoading(true);
 
-        let url;
+                try {
+                    const response = await fetch(
+                        `http://localhost:5000/api/hospitals/nearby?latitude=${latitude}&longitude=${longitude}`
+                    );
 
+                    const data = await response.json();
 
-        if (
-            hospital.latitude &&
-            hospital.longitude
-        ) {
+                    if (!response.ok) {
+                        throw new Error(
+                            data.message ||
+                                "Failed to load nearby hospitals."
+                        );
+                    }
 
-            url =
-                `https://www.google.com/maps/search/?api=1&query=${hospital.latitude},${hospital.longitude}`;
+                    setHospitals(data.hospitals || []);
+                } catch (err) {
+                    console.error(
+                        "Hospital fetch error:",
+                        err
+                    );
 
-        } else {
+                    setError(
+                        "Unable to load hospital data. Please check that the backend server is running."
+                    );
+                } finally {
+                    setLoading(false);
+                }
+            },
+            (err) => {
+                console.error(
+                    "Location error:",
+                    err
+                );
 
-            url =
-                `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                    hospital.name +
-                    ", Maharashtra"
-                )}`;
-        }
+                setLocationLoading(false);
 
-
-        window.open(
-            url,
-            "_blank"
+                if (err.code === 1) {
+                    setError(
+                        "Location permission was denied. Please allow location access in your browser."
+                    );
+                } else if (err.code === 2) {
+                    setError(
+                        "Your current location could not be determined."
+                    );
+                } else if (err.code === 3) {
+                    setError(
+                        "Location request timed out. Please try again."
+                    );
+                } else {
+                    setError(
+                        "Unable to get your current location."
+                    );
+                }
+            },
+            {
+                enableHighAccuracy: true,
+                timeout: 15000,
+                maximumAge: 300000,
+            }
         );
     };
 
+    const getDirections = (hospital) => {
+        if (
+            hospital.latitude === undefined ||
+            hospital.longitude === undefined
+        ) {
+            return;
+        }
+
+        const url =
+            "https://www.google.com/maps/dir/?api=1" +
+            `&destination=${hospital.latitude},${hospital.longitude}`;
+
+        window.open(url, "_blank");
+    };
+
+    const callHospital = (phone) => {
+        if (!phone) {
+            return;
+        }
+
+        window.location.href = `tel:${phone}`;
+    };
+
+    const goToDashboard = () => {
+        window.location.href = "/dashboard";
+    };
+
+    const goToRiskMap = () => {
+        window.location.href = "/risk-map";
+    };
+
+    const goToSOS = () => {
+        window.location.href = "/sos";
+    };
 
     return (
-        <div className="hospital-page">
-
+        <div
+            style={{
+                minHeight: "100vh",
+                background: "#f5f7fb",
+                paddingBottom: "90px",
+                fontFamily:
+                    "Arial, Helvetica, sans-serif",
+            }}
+        >
             {/* Header */}
-            <div className="hospital-header">
-
-                <button
-                    className="hospital-back-button"
-                    onClick={() =>
-                        window.history.back()
-                    }
+            <header
+                style={{
+                    background: "#ffffff",
+                    padding: "25px 30px",
+                    boxShadow:
+                        "0 2px 10px rgba(0,0,0,0.08)",
+                }}
+            >
+                <div
+                    style={{
+                        maxWidth: "1100px",
+                        margin: "0 auto",
+                    }}
                 >
-                    <ArrowLeft size={22} />
-                </button>
+                    <h1
+                        style={{
+                            margin: 0,
+                            color: "#111827",
+                            fontSize: "30px",
+                        }}
+                    >
+                        🏥 Find Nearby Hospitals
+                    </h1>
 
-                <div>
-                    <h1>Find Hospital</h1>
-
-                    <p>
-                        Hospitals across Maharashtra
+                    <p
+                        style={{
+                            marginTop: "8px",
+                            marginBottom: 0,
+                            color: "#6b7280",
+                            fontSize: "16px",
+                        }}
+                    >
+                        Find nearby hospitals for
+                        accidents and medical
+                        emergencies.
                     </p>
                 </div>
+            </header>
 
-            </div>
-
-
-            {/* Current Location */}
-            <div className="hospital-location-card">
-
-                <div className="hospital-location-icon">
-                    <MapPin size={23} />
-                </div>
-
-                <div>
-                    <span>
-                        State
-                    </span>
-
-                    <strong>
-                        Maharashtra, India
-                    </strong>
-                </div>
-
-            </div>
-
-
-            {/* Search */}
-            <div className="hospital-search-box">
-
-                <Search size={20} />
-
-                <input
-                    type="text"
-                    placeholder="Search hospital, city or district..."
-                    value={search}
-                    onChange={(e) =>
-                        setSearch(
-                            e.target.value
-                        )
-                    }
-                />
-
-            </div>
-
-
-            {/* District */}
-            <div className="hospital-filter">
-
-                <select
-                    value={district}
-                    onChange={(e) =>
-                        setDistrict(
-                            e.target.value
-                        )
-                    }
+            {/* Main Content */}
+            <main
+                style={{
+                    maxWidth: "1100px",
+                    margin: "30px auto",
+                    padding: "0 20px",
+                }}
+            >
+                {/* Location Card */}
+                <section
+                    style={{
+                        background: "#ffffff",
+                        borderRadius: "16px",
+                        padding: "25px",
+                        boxShadow:
+                            "0 4px 15px rgba(0,0,0,0.08)",
+                        marginBottom: "25px",
+                    }}
                 >
+                    <h2
+                        style={{
+                            marginTop: 0,
+                            color: "#111827",
+                            fontSize: "22px",
+                        }}
+                    >
+                        📍 Your Location
+                    </h2>
 
-                    {districts.map(
-                        (item) => (
-                            <option
-                                key={item}
-                                value={item}
-                            >
-                                {item}
-                            </option>
-                        )
-                    )}
-
-                </select>
-
-            </div>
-
-
-            {/* Count */}
-            <div className="hospital-count">
-
-                <strong>
-                    {filteredHospitals.length}
-                </strong>
-
-                <span>
-                    hospitals found
-                </span>
-
-            </div>
-
-
-            {/* Loading */}
-            {loading && (
-
-                <div className="hospital-loading">
-
-                    <Loader2
-                        size={28}
-                        className="loading-icon"
-                    />
-
-                    <p>
-                        Maharashtra मधील
-                        hospitals शोधत आहे...
-                    </p>
-
-                </div>
-            )}
-
-
-            {/* Error */}
-            {!loading && error && (
-
-                <div className="hospital-error">
-
-                    <HospitalIcon size={30} />
-
-                    <p>
-                        {error}
+                    <p
+                        style={{
+                            color: "#6b7280",
+                            lineHeight: 1.6,
+                        }}
+                    >
+                        We will use your current
+                        location to find nearby
+                        hospitals and emergency
+                        medical facilities.
                     </p>
 
                     <button
-                        onClick={
-                            fetchHospitals
+                        onClick={getNearbyHospitals}
+                        disabled={
+                            locationLoading ||
+                            loading
                         }
+                        style={{
+                            border: "none",
+                            borderRadius: "10px",
+                            padding: "14px 24px",
+                            background:
+                                locationLoading ||
+                                loading
+                                    ? "#9ca3af"
+                                    : "#dc2626",
+                            color: "#ffffff",
+                            fontSize: "16px",
+                            fontWeight: "600",
+                            cursor:
+                                locationLoading ||
+                                loading
+                                    ? "not-allowed"
+                                    : "pointer",
+                        }}
                     >
-                        Try Again
+                        {locationLoading
+                            ? "📍 Detecting Location..."
+                            : loading
+                            ? "🔎 Finding Hospitals..."
+                            : "📍 Use My Location"}
                     </button>
 
-                </div>
-            )}
+                    {/* Location Information */}
+                    {location && (
+                        <div
+                            style={{
+                                marginTop: "18px",
+                                padding: "15px",
+                                background: "#f0fdf4",
+                                border:
+                                    "1px solid #bbf7d0",
+                                borderRadius: "10px",
+                                color: "#166534",
+                            }}
+                        >
+                            <strong>
+                                Location detected
+                                successfully ✅
+                            </strong>
 
-
-            {/* Hospital List */}
-            {!loading &&
-                !error && (
-
-                    <div className="hospital-list">
-
-                        {filteredHospitals.length === 0 ? (
-
-                            <div className="no-hospitals">
-
-                                <HospitalIcon
-                                    size={40}
-                                />
-
-                                <h3>
-                                    No hospitals found
-                                </h3>
-
-                                <p>
-                                    Search किंवा
-                                    district filter
-                                    बदलून पहा.
-                                </p>
-
+                            <div
+                                style={{
+                                    marginTop: "8px",
+                                    lineHeight: 1.7,
+                                }}
+                            >
+                                Latitude:{" "}
+                                {location.latitude.toFixed(
+                                    6
+                                )}
+                                <br />
+                                Longitude:{" "}
+                                {location.longitude.toFixed(
+                                    6
+                                )}
                             </div>
+                        </div>
+                    )}
 
-                        ) : (
+                    {/* Error */}
+                    {error && (
+                        <div
+                            style={{
+                                marginTop: "18px",
+                                padding: "15px",
+                                background: "#fef2f2",
+                                border:
+                                    "1px solid #fecaca",
+                                color: "#b91c1c",
+                                borderRadius: "10px",
+                                lineHeight: 1.5,
+                            }}
+                        >
+                            ⚠️ {error}
+                        </div>
+                    )}
+                </section>
 
-                            filteredHospitals.map(
-                                (hospital) => (
+                {/* Loading */}
+                {loading && (
+                    <div
+                        style={{
+                            background: "#ffffff",
+                            borderRadius: "15px",
+                            padding: "35px",
+                            textAlign: "center",
+                            marginBottom: "25px",
+                            boxShadow:
+                                "0 3px 12px rgba(0,0,0,0.07)",
+                        }}
+                    >
+                        <div
+                            style={{
+                                fontSize: "40px",
+                                marginBottom: "10px",
+                            }}
+                        >
+                            🏥
+                        </div>
 
-                                    <div
-                                        className="hospital-card"
-                                        key={
-                                            hospital.id
-                                        }
-                                    >
+                        <h3
+                            style={{
+                                margin: 0,
+                                color: "#111827",
+                            }}
+                        >
+                            Finding Nearby Hospitals
+                        </h3>
 
-                                        {/* Icon */}
-                                        <div className="hospital-card-icon">
-
-                                            <HospitalIcon
-                                                size={25}
-                                            />
-
-                                        </div>
-
-
-                                        {/* Details */}
-                                        <div className="hospital-details">
-
-                                            <h3>
-                                                {
-                                                    hospital.name
-                                                }
-                                            </h3>
-
-
-                                            <div className="hospital-type">
-
-                                                <span>
-                                                    {
-                                                        hospital.type
-                                                    }
-                                                </span>
-
-                                            </div>
-
-
-                                            <div className="hospital-address">
-
-                                                <MapPin
-                                                    size={15}
-                                                />
-
-                                                <span>
-                                                    {
-                                                        hospital.address
-                                                    }
-                                                </span>
-
-                                            </div>
-
-
-                                            {hospital.phone && (
-
-                                                <div className="hospital-phone">
-
-                                                    <Phone
-                                                        size={15}
-                                                    />
-
-                                                    <span>
-                                                        {
-                                                            hospital.phone
-                                                        }
-                                                    </span>
-
-                                                </div>
-
-                                            )}
-
-                                        </div>
-
-
-                                        {/* Actions */}
-                                        <div className="hospital-actions">
-
-                                            {hospital.phone && (
-
-                                                <button
-                                                    className="hospital-call-button"
-                                                    onClick={() =>
-                                                        callHospital(
-                                                            hospital.phone
-                                                        )
-                                                    }
-                                                    title="Call Hospital"
-                                                >
-                                                    <Phone
-                                                        size={18}
-                                                    />
-                                                </button>
-
-                                            )}
-
-
-                                            <button
-                                                className="hospital-map-button"
-                                                onClick={() =>
-                                                    openMap(
-                                                        hospital
-                                                    )
-                                                }
-                                                title="View Location"
-                                            >
-                                                <Navigation
-                                                    size={18}
-                                                />
-                                            </button>
-
-                                        </div>
-
-                                    </div>
-
-                                )
-                            )
-
-                        )}
-
+                        <p
+                            style={{
+                                color: "#6b7280",
+                            }}
+                        >
+                            Please wait while we search
+                            for hospitals near your
+                            location.
+                        </p>
                     </div>
-
                 )}
 
+                {/* Hospital Results */}
+                {!loading &&
+                    hospitals.length > 0 && (
+                        <section>
+                            <div
+                                style={{
+                                    display: "flex",
+                                    justifyContent:
+                                        "space-between",
+                                    alignItems:
+                                        "center",
+                                    marginBottom:
+                                        "18px",
+                                    flexWrap: "wrap",
+                                    gap: "10px",
+                                }}
+                            >
+                                <h2
+                                    style={{
+                                        margin: 0,
+                                        color: "#111827",
+                                    }}
+                                >
+                                    🏥 Nearby Hospitals
+                                </h2>
 
-            {/* Emergency SOS */}
-            <div className="hospital-sos-card">
+                                <span
+                                    style={{
+                                        background:
+                                            "#e0f2fe",
+                                        color:
+                                            "#0369a1",
+                                        padding:
+                                            "7px 12px",
+                                        borderRadius:
+                                            "20px",
+                                        fontWeight:
+                                            "600",
+                                    }}
+                                >
+                                    {hospitals.length}{" "}
+                                    hospitals found
+                                </span>
+                            </div>
 
-                <div>
+                            <div
+                                style={{
+                                    display: "grid",
+                                    gap: "18px",
+                                }}
+                            >
+                                {hospitals.map(
+                                    (hospital) => (
+                                        <div
+                                            key={
+                                                hospital.id
+                                            }
+                                            style={{
+                                                background:
+                                                    "#ffffff",
+                                                borderRadius:
+                                                    "15px",
+                                                padding:
+                                                    "22px",
+                                                boxShadow:
+                                                    "0 3px 12px rgba(0,0,0,0.07)",
+                                                borderLeft:
+                                                    hospital.emergencySuitable
+                                                        ? "5px solid #16a34a"
+                                                        : "5px solid #d1d5db",
+                                            }}
+                                        >
+                                            <div
+                                                style={{
+                                                    display:
+                                                        "flex",
+                                                    justifyContent:
+                                                        "space-between",
+                                                    alignItems:
+                                                        "flex-start",
+                                                    gap: "20px",
+                                                    flexWrap:
+                                                        "wrap",
+                                                }}
+                                            >
+                                                {/* Hospital Details */}
+                                                <div
+                                                    style={{
+                                                        flex: 1,
+                                                        minWidth:
+                                                            "260px",
+                                                    }}
+                                                >
+                                                    <h3
+                                                        style={{
+                                                            margin:
+                                                                "0 0 10px 0",
+                                                            color:
+                                                                "#111827",
+                                                            fontSize:
+                                                                "20px",
+                                                        }}
+                                                    >
+                                                        {
+                                                            hospital.name
+                                                        }
+                                                    </h3>
 
-                    <h2>
-                        Medical Emergency?
-                    </h2>
+                                                    {/* Emergency Badge */}
+                                                    {hospital.emergencySuitable && (
+                                                        <span
+                                                            style={{
+                                                                display:
+                                                                    "inline-block",
+                                                                background:
+                                                                    "#dcfce7",
+                                                                color:
+                                                                    "#166534",
+                                                                padding:
+                                                                    "5px 10px",
+                                                                borderRadius:
+                                                                    "20px",
+                                                                fontSize:
+                                                                    "13px",
+                                                                fontWeight:
+                                                                    "600",
+                                                                marginRight:
+                                                                    "8px",
+                                                                marginBottom:
+                                                                    "10px",
+                                                            }}
+                                                        >
+                                                            🚑
+                                                            Emergency
+                                                            Suitable
+                                                        </span>
+                                                    )}
 
-                    <p>
-                        Send an emergency SOS
-                        request for immediate
-                        assistance.
-                    </p>
+                                                    {/* Specialized Badge */}
+                                                    {hospital.specialized && (
+                                                        <span
+                                                            style={{
+                                                                display:
+                                                                    "inline-block",
+                                                                background:
+                                                                    "#f3f4f6",
+                                                                color:
+                                                                    "#4b5563",
+                                                                padding:
+                                                                    "5px 10px",
+                                                                borderRadius:
+                                                                    "20px",
+                                                                fontSize:
+                                                                    "13px",
+                                                                marginBottom:
+                                                                    "10px",
+                                                            }}
+                                                        >
+                                                            Specialized
+                                                            Facility
+                                                        </span>
+                                                    )}
 
-                </div>
+                                                    <p
+                                                        style={{
+                                                            color:
+                                                                "#6b7280",
+                                                            margin:
+                                                                "8px 0",
+                                                            lineHeight:
+                                                                1.5,
+                                                        }}
+                                                    >
+                                                        📍{" "}
+                                                        {hospital.address ||
+                                                            "Address not available"}
+                                                    </p>
 
-                <button
-                    onClick={() => {
-                        window.location.href =
-                            "/sos";
-                    }}
-                >
-                    <Siren size={19} />
+                                                    <p
+                                                        style={{
+                                                            color:
+                                                                "#2563eb",
+                                                            fontWeight:
+                                                                "600",
+                                                            margin:
+                                                                "10px 0",
+                                                        }}
+                                                    >
+                                                        📏{" "}
+                                                        {
+                                                            hospital.distanceKm
+                                                        }{" "}
+                                                        km away
+                                                    </p>
 
-                    SOS
-                </button>
+                                                    {hospital.phone && (
+                                                        <p
+                                                            style={{
+                                                                color:
+                                                                    "#374151",
+                                                                margin:
+                                                                    "8px 0",
+                                                            }}
+                                                        >
+                                                            📞{" "}
+                                                            {
+                                                                hospital.phone
+                                                            }
+                                                        </p>
+                                                    )}
+                                                </div>
 
-            </div>
+                                                {/* Buttons */}
+                                                <div
+                                                    style={{
+                                                        display:
+                                                            "flex",
+                                                        gap: "10px",
+                                                        flexWrap:
+                                                            "wrap",
+                                                    }}
+                                                >
+                                                    {hospital.phone && (
+                                                        <button
+                                                            onClick={() =>
+                                                                callHospital(
+                                                                    hospital.phone
+                                                                )
+                                                            }
+                                                            style={{
+                                                                border:
+                                                                    "none",
+                                                                background:
+                                                                    "#16a34a",
+                                                                color:
+                                                                    "#ffffff",
+                                                                padding:
+                                                                    "11px 16px",
+                                                                borderRadius:
+                                                                    "8px",
+                                                                cursor:
+                                                                    "pointer",
+                                                                fontWeight:
+                                                                    "600",
+                                                            }}
+                                                        >
+                                                            📞
+                                                            Call
+                                                        </button>
+                                                    )}
 
+                                                    <button
+                                                        onClick={() =>
+                                                            getDirections(
+                                                                hospital
+                                                            )
+                                                        }
+                                                        style={{
+                                                            border:
+                                                                "none",
+                                                            background:
+                                                                "#2563eb",
+                                                            color:
+                                                                "#ffffff",
+                                                            padding:
+                                                                "11px 16px",
+                                                            borderRadius:
+                                                                "8px",
+                                                            cursor:
+                                                                "pointer",
+                                                            fontWeight:
+                                                                "600",
+                                                        }}
+                                                    >
+                                                        🗺️
+                                                        Directions
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    )
+                                )}
+                            </div>
+                        </section>
+                    )}
+
+                {/* Empty State */}
+                {!loading &&
+                    !error &&
+                    hospitals.length === 0 && (
+                        <div
+                            style={{
+                                background:
+                                    "#ffffff",
+                                padding: "45px 25px",
+                                borderRadius: "15px",
+                                textAlign: "center",
+                                color: "#6b7280",
+                                boxShadow:
+                                    "0 3px 12px rgba(0,0,0,0.07)",
+                            }}
+                        >
+                            <div
+                                style={{
+                                    fontSize: "50px",
+                                    marginBottom:
+                                        "10px",
+                                }}
+                            >
+                                🏥
+                            </div>
+
+                            <h3
+                                style={{
+                                    color: "#111827",
+                                }}
+                            >
+                                Find Nearby Hospitals
+                            </h3>
+
+                            <p>
+                                Click{" "}
+                                <strong>
+                                    Use My Location
+                                </strong>{" "}
+                                to find hospitals near
+                                you.
+                            </p>
+                        </div>
+                    )}
+            </main>
 
             {/* Bottom Navigation */}
-            <div className="hospital-bottom-navigation">
-
+            <nav
+                style={{
+                    position: "fixed",
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    background: "#ffffff",
+                    borderTop:
+                        "1px solid #e5e7eb",
+                    display: "flex",
+                    justifyContent:
+                        "space-around",
+                    alignItems: "center",
+                    padding: "12px 10px",
+                    boxShadow:
+                        "0 -2px 10px rgba(0,0,0,0.08)",
+                    zIndex: 1000,
+                }}
+            >
                 <button
-                    onClick={() => {
-                        window.location.href =
-                            "/dashboard";
+                    onClick={goToDashboard}
+                    style={{
+                        border: "none",
+                        background: "none",
+                        cursor: "pointer",
+                        fontSize: "14px",
+                        color: "#374151",
                     }}
                 >
-                    <Home size={20} />
-
-                    <span>
-                        Home
-                    </span>
+                    🏠 Home
                 </button>
-
 
                 <button
-                    onClick={() => {
-                        window.location.href =
-                            "/risk-map";
+                    onClick={goToRiskMap}
+                    style={{
+                        border: "none",
+                        background: "none",
+                        cursor: "pointer",
+                        fontSize: "14px",
+                        color: "#374151",
                     }}
                 >
-                    <Map size={20} />
-
-                    <span>
-                        Risk Map
-                    </span>
+                    🗺️ Risk Map
                 </button>
-
-
-                <button className="active">
-
-                    <HospitalIcon
-                        size={20}
-                    />
-
-                    <span>
-                        Hospitals
-                    </span>
-
-                </button>
-
 
                 <button
-                    onClick={() => {
-                        window.location.href =
-                            "/sos";
+                    onClick={goToSOS}
+                    style={{
+                        border: "none",
+                        background: "none",
+                        cursor: "pointer",
+                        fontSize: "14px",
+                        color: "#dc2626",
+                        fontWeight: "600",
                     }}
                 >
-                    <Siren size={20} />
-
-                    <span>
-                        Emergency
-                    </span>
-
+                    🚨 Emergency
                 </button>
-
-            </div>
-
+            </nav>
         </div>
     );
 }
