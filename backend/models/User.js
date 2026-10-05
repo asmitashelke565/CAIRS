@@ -10,36 +10,33 @@ const userSchema = new mongoose.Schema(
 
         email: {
             type: String,
+            required: true,
             unique: true,
-            sparse: true,
             lowercase: true,
             trim: true
         },
 
         mobile: {
             type: String,
+            required: true,
             unique: true,
-            sparse: true,
             trim: true
         },
 
         password: {
             type: String,
-            required: true,
-            minlength: 6
+            required: true
         },
 
         role: {
-            type: String,
-            enum: ["user", "admin", "control-room", "hospital", "ambulance"],
-            default: "user"
-        }
+    type: String,
+    enum: ["user", "admin", "hospital", "ambulance"],
+    default: "user"
+},
     },
     {
         timestamps: true
     }
 );
 
-const User = mongoose.model("User", userSchema);
-
-module.exports = User;
+module.exports = mongoose.model("User", userSchema);

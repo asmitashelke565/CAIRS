@@ -1,191 +1,397 @@
+* {
+    box-sizing: border-box;
+}
+
 .profile-page {
-  min-height: 100vh;
-  padding: 24px;
-  padding-bottom: 110px;
-  background: #f5f7fb;
-  font-family: Arial, sans-serif;
+    min-height: 100vh;
+    background: #f4f9f8;
+    padding-bottom: 85px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #073b4c;
 }
 
-/* Header */
-.profile-header {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 24px;
+
+/* =========================
+   TOP HEADER
+========================= */
+
+.profile-topbar {
+    height: 65px;
+    background: linear-gradient(
+        135deg,
+        #063b50,
+        #075d70
+    );
+
+    color: white;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 18px;
+
+    gap: 14px;
 }
 
-.profile-back-button {
-  width: 44px;
-  height: 44px;
-  border: none;
-  border-radius: 12px;
-  background: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
+.profile-topbar h1 {
+    font-size: 18px;
+    margin: 0;
+    font-weight: 600;
 }
 
-.profile-header h1 {
-  margin: 0;
-  font-size: 25px;
+.back-btn {
+    border: none;
+    background: transparent;
+    color: white;
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
 }
 
-.profile-header p {
-  margin: 5px 0 0;
-  color: #777;
-  font-size: 14px;
-}
 
-/* Profile Card */
-.profile-card {
-  background: white;
-  border-radius: 20px;
-  padding: 30px 20px;
-  text-align: center;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-  margin-bottom: 20px;
+/* =========================
+   USER CARD
+========================= */
+
+.profile-user-card {
+    background: white;
+
+    margin: 12px;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    border: 1px solid #dceceb;
 }
 
 .profile-avatar {
-  width: 85px;
-  height: 85px;
-  margin: 0 auto 15px;
-  border-radius: 50%;
-  background: #e8f0ff;
-  color: #2563eb;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    width: 64px;
+    height: 64px;
+
+    border-radius: 50%;
+
+    background: #e8f1f3;
+
+    color: #07536b;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
 }
 
-.profile-card h2 {
-  margin: 5px 0;
-  font-size: 22px;
+.profile-user-info h2 {
+    margin: 0 0 5px;
+
+    font-size: 17px;
+
+    color: #073b4c;
 }
 
-.profile-card p {
-  margin: 0;
-  color: #777;
+.profile-user-info p {
+    margin: 2px 0;
+
+    font-size: 12px;
+
+    color: #6d8791;
 }
 
-/* Information Card */
-.profile-info-card {
-  background: white;
-  border-radius: 20px;
-  padding: 22px;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+
+/* =========================
+   SETTINGS CARD
+========================= */
+
+.settings-card {
+    background: white;
+
+    margin: 10px 12px;
+
+    border-radius: 9px;
+
+    border: 1px solid #dceceb;
+
+    overflow: hidden;
 }
 
-.profile-info-card h2 {
-  margin: 0 0 18px;
-  font-size: 19px;
+
+/* =========================
+   VEHICLE
+========================= */
+
+.setting-item {
+    min-height: 65px;
+
+    padding: 10px 12px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    cursor: pointer;
 }
 
-.profile-info-item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 15px 0;
-  border-bottom: 1px solid #eee;
+.setting-icon {
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #07536b;
+
+    flex-shrink: 0;
 }
 
-.profile-info-item:last-child {
-  border-bottom: none;
+.setting-content {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
 }
 
-.profile-info-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: #f0f4ff;
-  color: #2563eb;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.setting-content strong {
+    font-size: 13px;
+
+    color: #07536b;
 }
 
-.profile-info-item span {
-  display: block;
-  font-size: 12px;
-  color: #888;
-  margin-bottom: 4px;
+.setting-content span {
+    font-size: 11px;
+
+    color: #708892;
 }
 
-.profile-info-item strong {
-  font-size: 15px;
-  color: #222;
+
+/* =========================
+   EMERGENCY CONTACTS
+========================= */
+
+.contact-row {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 8px 14px;
+
+    border-top: 1px solid #edf3f2;
+
+    font-size: 12px;
+
+    color: #45626c;
 }
 
-/* Logout */
-.logout-button {
-  width: 100%;
-  margin-top: 22px;
-  padding: 15px;
-  border: none;
-  border-radius: 14px;
-  background: #dc2626;
-  color: white;
-  font-size: 16px;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  cursor: pointer;
+.contact-row svg {
+    color: #07536b;
 }
 
-.logout-button:hover {
-  opacity: 0.9;
+.contact-row span {
+    flex: 1;
 }
 
-/* Bottom Navigation */
-.bottom-navigation {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 75px;
-  background: white;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  box-shadow: 0 -3px 15px rgba(0, 0, 0, 0.08);
+.contact-row strong {
+    font-size: 10px;
+
+    color: #718891;
+
+    font-weight: 500;
 }
 
-.bottom-navigation button {
-  border: none;
-  background: transparent;
-  color: #777;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  cursor: pointer;
-  font-size: 12px;
+.add-contact {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 9px 14px;
+
+    border-top: 1px solid #edf3f2;
+
+    color: #008f72;
+
+    font-size: 12px;
+
+    cursor: pointer;
 }
 
-.bottom-navigation button.active {
-  color: #2563eb;
-  font-weight: 600;
+
+/* =========================
+   SETTINGS ROW
+========================= */
+
+.setting-row {
+    min-height: 48px;
+
+    padding: 0 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid #edf3f2;
+
+    color: #66808a;
+
+    cursor: pointer;
 }
 
-/* Mobile */
+.setting-row:last-child {
+    border-bottom: none;
+}
+
+.row-left {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+}
+
+.row-left svg {
+    color: #07536b;
+}
+
+.row-left span {
+    font-size: 12px;
+
+    color: #45626c;
+}
+
+.row-right {
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+}
+
+.row-right small {
+    font-size: 10px;
+
+    color: #81959c;
+}
+
+
+/* =========================
+   BOTTOM NAVIGATION
+========================= */
+
+.profile-bottom-nav {
+    position: fixed;
+
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    height: 70px;
+
+    background: white;
+
+    border-top: 1px solid #dce8e6;
+
+    display: flex;
+
+    justify-content: space-around;
+
+    align-items: center;
+
+    z-index: 100;
+}
+
+.profile-bottom-nav button {
+    background: transparent;
+
+    border: none;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 4px;
+
+    color: #8ca2aa;
+
+    font-size: 9px;
+
+    cursor: pointer;
+
+    min-width: 65px;
+}
+
+.profile-bottom-nav button svg {
+    stroke-width: 2;
+}
+
+.profile-bottom-nav button.active {
+    color: #008f72;
+}
+
+.profile-bottom-nav button.active svg {
+    stroke-width: 2.5;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
 @media (max-width: 600px) {
-  .profile-page {
-    padding: 18px;
-    padding-bottom: 100px;
-  }
 
-  .profile-header h1 {
-    font-size: 22px;
-  }
+    .profile-page {
+        padding-bottom: 75px;
+    }
 
-  .profile-card {
-    padding: 25px 15px;
-  }
+    .profile-topbar {
+        height: 58px;
+    }
 
-  .profile-info-card {
-    padding: 18px;
-  }
+    .profile-topbar h1 {
+        font-size: 17px;
+    }
+
+    .profile-user-card {
+        margin: 10px;
+    }
+
+    .settings-card {
+        margin: 9px 10px;
+    }
+}
+
+
+/* =========================
+   DESKTOP
+========================= */
+
+@media (min-width: 700px) {
+
+    .profile-page {
+        max-width: 650px;
+        margin: auto;
+        background: #f4f9f8;
+    }
+
+    .profile-bottom-nav {
+        max-width: 650px;
+        margin: auto;
+    }
 }

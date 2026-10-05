@@ -1,0 +1,133 @@
+.vehicle-page {
+    min-height: 100vh;
+    background: #f4f9f8;
+    color: #073b4c;
+}
+
+.vehicle-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: white;
+    border-bottom: 1px solid #e5eeee;
+}
+
+.vehicle-header button {
+    border: none;
+    background: transparent;
+    color: #073b4c;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.vehicle-header h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.vehicle-card {
+    margin: 25px 20px;
+    padding: 30px 22px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.vehicle-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: #e8f5f2;
+    color: #008f72;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vehicle-card h2 {
+    text-align: center;
+    margin: 10px 0 25px;
+    font-size: 21px;
+}
+
+.vehicle-field {
+    margin-bottom: 18px;
+}
+
+.vehicle-field label {
+    display: block;
+    color: #718096;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.vehicle-field strong {
+    display: block;
+    padding: 13px;
+    background: #f7faf9;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+.vehicle-field input,
+.vehicle-field select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid #d8e5e2;
+    border-radius: 9px;
+    background: white;
+    color: #073b4c;
+    font-size: 15px;
+    outline: none;
+}
+
+.vehicle-field input:focus,
+.vehicle-field select:focus {
+    border-color: #008f72;
+}
+
+.edit-vehicle,
+.save-vehicle {
+    width: 100%;
+    margin-top: 10px;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: #008f72;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.vehicle-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.vehicle-buttons .save-vehicle {
+    margin-top: 0;
+}
+
+.cancel-vehicle {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d8e5e2;
+    border-radius: 10px;
+    background: white;
+    color: #073b4c;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.edit-vehicle:hover,
+.save-vehicle:hover {
+    opacity: 0.9;
+}
