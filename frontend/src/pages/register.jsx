@@ -52,7 +52,7 @@ function Register() {
 
         if (email.trim()) {
             const emailPattern =
-                /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
             if (!emailPattern.test(email)) {
                 setError("Please enter a valid email address.");
