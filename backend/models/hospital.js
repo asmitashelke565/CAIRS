@@ -5,104 +5,140 @@ const hospitalSchema = new mongoose.Schema(
         name: {
             type: String,
             required: true,
-            trim: true,
+            trim: true
+        },
+
+        location: {
+            type: {
+                type: String,
+                enum: ["Point"],
+                default: "Point"
+            },
+
+            coordinates: {
+                type: [Number],
+                required: true
+            }
         },
 
         state: {
             type: String,
-            default: "",
-            trim: true,
+            default: ""
         },
 
         district: {
             type: String,
-            default: "",
-            trim: true,
+            default: ""
         },
 
         city: {
             type: String,
-            default: "",
-            trim: true,
+            default: ""
         },
 
         address: {
             type: String,
-            default: "",
+            default: ""
         },
 
         pincode: {
             type: String,
-            default: "",
-        },
-
-        category: {
-            type: String,
-            default: "Hospital",
-        },
-
-        specialization: {
-            type: [String],
-            default: [],
+            default: ""
         },
 
         phone: {
             type: String,
-            default: "",
+            default: ""
         },
 
         email: {
             type: String,
-            default: "",
+            default: ""
         },
 
         website: {
             type: String,
-            default: "",
+            default: ""
         },
 
-        latitude: {
-            type: Number,
-            default: null,
+        category: {
+            type: String,
+            default: "Hospital"
         },
 
-        longitude: {
-            type: Number,
-            default: null,
+        specializations: {
+            type: [String],
+            default: []
         },
 
-        emergencySuitable: {
-            type: Boolean,
-            default: false,
+        emergency: {
+            available: {
+                type: Boolean,
+                default: false
+            },
+
+            traumaCenter: {
+                type: Boolean,
+                default: false
+            },
+
+            ambulance: {
+                type: Boolean,
+                default: false
+            }
         },
 
-        specialized: {
-            type: Boolean,
-            default: false,
+        capacity: {
+            totalBeds: {
+                type: Number,
+                default: 0
+            },
+
+            availableBeds: {
+                type: Number,
+                default: 0
+            },
+
+            totalICUBeds: {
+                type: Number,
+                default: 0
+            },
+
+            availableICUBeds: {
+                type: Number,
+                default: 0
+            }
+        },
+
+        operationalStatus: {
+            type: String,
+            enum: [
+                "OPEN",
+                "CLOSED",
+                "EMERGENCY_ONLY",
+                "UNKNOWN"
+            ],
+            default: "UNKNOWN"
         },
 
         source: {
             type: String,
-            default: "",
+            default: ""
         },
+
+        lastVerifiedAt: {
+            type: Date,
+            default: null
+        }
     },
+
     {
-        timestamps: true,
+        timestamps: true
     }
 );
 
 hospitalSchema.index({
-    state: 1,
-    district: 1,
-});
-
-hospitalSchema.index({
-    latitude: 1,
-    longitude: 1,
-});
-
-hospitalSchema.index({
-    name: 1,
+    location: "2dsphere"
 });
 
 module.exports = mongoose.model(
