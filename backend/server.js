@@ -10,6 +10,7 @@ const emergencyRoutes = require("./routes/emergencyRoutes");
 const hospitalRoutes = require("./routes/hospitalRoutes");
 const contactRoutes = require("./routes/contactRoutes");
 const sensorRoutes = require("./routes/sensorRoutes");
+const alertRoutes = require("./routes/alertRoutes");
 
 const app = express();
 
@@ -26,7 +27,7 @@ app.use("/api/emergency", emergencyRoutes);
 app.use("/api/hospitals", hospitalRoutes);
 app.use("/api/contacts", contactRoutes);
 app.use("/api/sensors", sensorRoutes);
-
+app.use("/api/alerts", alertRoutes);
 // Home route
 app.get("/", (req, res) => {
     res.json({

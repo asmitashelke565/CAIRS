@@ -1,0 +1,983 @@
+/* =========================================
+   CAIR HOSPITAL EMERGENCY DASHBOARD
+   Theme: Navy Blue + Teal + White
+========================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.cair-hospital-dashboard {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background: #f1f5f9;
+    color: #142b49;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.cair-sidebar {
+    width: 245px;
+    min-width: 245px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #102b50, #071d3b);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 18px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cair-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 5px 35px;
+    border-bottom: 1px solid rgba(255,255,255,0.13);
+}
+
+.cair-logo-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #60a5fa;
+    border: 2px solid #3b82f6;
+    border-radius: 12px;
+}
+
+.cair-logo h2 {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.cair-logo p {
+    font-size: 10px;
+    line-height: 1.4;
+    color: #cbd5e1;
+    margin-top: 3px;
+}
+
+.cair-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 30px;
+}
+
+.cair-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px 13px;
+    border-radius: 9px;
+    color: #dbeafe;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.cair-nav-item:hover,
+.cair-nav-item.active {
+    background: linear-gradient(90deg, #1762bd, #124a96);
+    color: white;
+}
+
+.cair-nav-item.active {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.cair-sidebar-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(59,130,246,0.15);
+    border: 1px solid rgba(96,165,250,0.2);
+    padding: 14px 12px;
+    border-radius: 10px;
+    margin-top: auto;
+    margin-bottom: 75px;
+    color: #4ade80;
+}
+
+.cair-sidebar-footer strong {
+    font-size: 11px;
+    color: white;
+}
+
+.cair-sidebar-footer p {
+    font-size: 11px;
+    color: #cbd5e1;
+    margin-top: 3px;
+}
+
+.cair-sidebar-wave {
+    position: absolute;
+    bottom: 8px;
+    left: 25px;
+    color: rgba(59,130,246,0.35);
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.cair-main {
+    flex: 1;
+    min-width: 0;
+}
+
+/* =========================================
+   TOP HEADER
+========================================= */
+
+.cair-topbar {
+    min-height: 82px;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    gap: 15px;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+}
+
+.cair-hospital-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cair-hospital-brand-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 11px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #1762bd;
+    background: #eaf2ff;
+}
+
+.cair-hospital-brand h2 {
+    color: #102b50;
+    font-size: 19px;
+    font-weight: 750;
+}
+
+.cair-hospital-brand p {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.cair-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.cair-online-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border-radius: 25px;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.cair-online-status span,
+.cair-standby span {
+    width: 9px;
+    height: 9px;
+    background: #16a34a;
+    border-radius: 50%;
+}
+
+.cair-profile {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #102b50;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* =========================================
+   DASHBOARD CONTENT
+========================================= */
+
+.cair-dashboard-content {
+    max-width: 1600px;
+    margin: auto;
+    padding: 25px 28px;
+}
+
+/* =========================================
+   STATISTICS CARDS
+========================================= */
+
+.cair-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.cair-stat-card {
+    min-height: 95px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    box-shadow: 0 3px 10px rgba(15,23,42,0.04);
+    transition: 0.2s ease;
+}
+
+.cair-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(15,23,42,0.08);
+}
+
+.cair-stat-icon {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.red-stat .cair-stat-icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.blue-stat .cair-stat-icon {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.green-stat .cair-stat-icon {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.purple-stat .cair-stat-icon {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+.cair-stat-card h2 {
+    font-size: 27px;
+    color: #102b50;
+    line-height: 1;
+    margin-bottom: 7px;
+}
+
+.cair-stat-card p {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.4;
+}
+
+/* =========================================
+   DASHBOARD GRID
+========================================= */
+
+.cair-emergency-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr);
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.cair-panel {
+    background: white;
+    border: 1px solid #dce6f2;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(15,23,42,0.045);
+}
+
+/* =========================================
+   PANEL HEADER
+========================================= */
+
+.cair-panel-header {
+    min-height: 44px;
+    padding: 11px 16px;
+    background: #102f59;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.cair-panel-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.cair-priority {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.cair-priority span {
+    height: 8px;
+    width: 8px;
+    background: #dc2626;
+    border-radius: 50%;
+}
+
+/* =========================================
+   EMERGENCY REQUEST
+========================================= */
+
+.cair-emergency-body {
+    display: grid;
+    grid-template-columns: minmax(140px, 0.75fr) minmax(0, 1.6fr);
+    gap: 16px;
+    padding: 16px;
+}
+
+.cair-accident-visual {
+    min-height: 180px;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #dbeafe, #e2e8f0);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    color: #24558e;
+    position: relative;
+    overflow: hidden;
+}
+
+.cair-accident-visual > svg {
+    width: 85px;
+    height: 85px;
+}
+
+.cair-accident-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.cair-accident-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+}
+
+.cair-info-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 12px 5px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.cair-info-icon {
+    min-width: 34px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #eaf2ff;
+    color: #20599c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cair-info-item small {
+    display: block;
+    font-size: 10px;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.cair-info-item strong {
+    display: block;
+    font-size: 12px;
+    color: #102b50;
+    overflow-wrap: anywhere;
+}
+
+.cair-info-item .cair-high-risk {
+    color: #dc2626;
+    background: #fee2e2;
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 15px;
+}
+
+/* =========================================
+   EMERGENCY ACTION BUTTONS
+========================================= */
+
+.cair-emergency-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 0 16px 16px;
+    flex-wrap: wrap;
+}
+
+.cair-emergency-actions button {
+    min-width: 150px;
+    min-height: 39px;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.cair-emergency-actions button:hover {
+    transform: translateY(-2px);
+    filter: brightness(0.95);
+}
+
+.cair-accept-btn {
+    background: #079447;
+    color: white;
+}
+
+.cair-reject-btn {
+    background: #dc2626;
+    color: white;
+}
+
+.cair-dispatch-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.cair-reset-btn {
+    background: #475569;
+    color: white;
+}
+
+/* =========================================
+   ACCIDENT LOCATION MAP
+========================================= */
+
+.location-panel {
+    min-width: 0;
+}
+
+.cair-map {
+    height: 190px;
+    margin: 12px;
+    border-radius: 9px;
+    overflow: hidden;
+    background:
+        linear-gradient(35deg, transparent 45%, #ffffff 46%, #ffffff 49%, transparent 50%),
+        linear-gradient(130deg, transparent 42%, #ffffff 43%, #ffffff 46%, transparent 47%),
+        linear-gradient(90deg, #e3edf0 1px, transparent 1px),
+        linear-gradient(#e3edf0 1px, transparent 1px),
+        #e8f0e9;
+    background-size: 100% 100%, 100% 100%, 35px 35px, 35px 35px, 100% 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cair-map-road {
+    position: absolute;
+    background: rgba(255,255,255,0.9);
+    border: 1px solid #d4dce2;
+}
+
+.road-one {
+    height: 17px;
+    width: 120%;
+    transform: rotate(-25deg);
+}
+
+.road-two {
+    height: 15px;
+    width: 120%;
+    transform: rotate(35deg);
+}
+
+.road-three {
+    width: 15px;
+    height: 120%;
+    transform: rotate(25deg);
+}
+
+.cair-map-pin {
+    position: relative;
+    z-index: 2;
+    color: #e63946;
+    filter: drop-shadow(0 4px 4px rgba(0,0,0,0.2));
+}
+
+.cair-map-location {
+    position: absolute;
+    bottom: 12px;
+    z-index: 3;
+    background: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 10px;
+    color: #102b50;
+    font-weight: 700;
+}
+
+/* =========================================
+   NEAREST HOSPITAL
+========================================= */
+
+.cair-nearest-hospital {
+    margin: 0 12px 12px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #eaf2ff;
+    border: 1px solid #d7e6fb;
+    border-radius: 9px;
+}
+
+.cair-nearest-icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    background: #d5e7ff;
+    color: #1555a0;
+    border-radius: 9px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cair-nearest-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    flex: 1;
+}
+
+.cair-nearest-info small {
+    font-size: 10px;
+    color: #64748b;
+}
+
+.cair-nearest-info strong {
+    font-size: 12px;
+    color: #102b50;
+}
+
+.cair-nearest-info span {
+    font-size: 11px;
+    color: #15803d;
+    font-weight: 700;
+}
+
+.cair-route-btn {
+    border: none;
+    border-radius: 7px;
+    padding: 9px 10px;
+    background: #1555a0;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+/* =========================================
+   BOTTOM SECTION
+========================================= */
+
+.cair-bottom-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr);
+    gap: 16px;
+}
+
+/* =========================================
+   TIMELINE
+========================================= */
+
+.cair-timeline {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 24px 12px 20px;
+    position: relative;
+}
+
+.cair-timeline::before {
+    content: "";
+    position: absolute;
+    top: 45px;
+    left: 13%;
+    right: 13%;
+    height: 3px;
+    background: #dbe3ed;
+}
+
+.cair-timeline-step {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 9px;
+}
+
+.cair-timeline-icon {
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e2e8f0;
+    color: #64748b;
+    border: 3px solid white;
+}
+
+.completed-step .cair-timeline-icon {
+    background: #2563eb;
+    color: white;
+    box-shadow: 0 0 0 3px #dbeafe;
+}
+
+.cair-timeline-step strong {
+    font-size: 11px;
+    color: #102b50;
+    line-height: 1.4;
+}
+
+.cair-timeline-step small {
+    font-size: 10px;
+    color: #64748b;
+}
+
+/* =========================================
+   AMBULANCE STATUS
+========================================= */
+
+.cair-ambulance-content {
+    min-height: 145px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+}
+
+.cair-ambulance-visual {
+    width: 100px;
+    height: 85px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #eff6ff;
+    border-radius: 10px;
+    color: #24558e;
+}
+
+.cair-ambulance-details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.cair-standby {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.cair-standby.dispatched-status {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.cair-standby.dispatched-status span {
+    background: #16a34a;
+}
+
+.cair-ambulance-details p {
+    color: #102b50;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.cair-dashboard-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 5px 5px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.cair-dashboard-footer span {
+    color: #0d9488;
+    font-weight: 700;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .cair-sidebar {
+        width: 205px;
+        min-width: 205px;
+    }
+
+    .cair-dashboard-content {
+        padding: 20px 16px;
+    }
+
+    .cair-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cair-emergency-layout,
+    .cair-bottom-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cair-map {
+        height: 230px;
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 650px) {
+
+    .cair-hospital-dashboard {
+        flex-direction: column;
+    }
+
+    .cair-sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        padding: 14px;
+    }
+
+    .cair-logo {
+        padding-bottom: 12px;
+    }
+
+    .cair-sidebar-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        margin-top: 12px;
+        gap: 6px;
+    }
+
+    .cair-nav-item {
+        min-width: max-content;
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .cair-sidebar-footer,
+    .cair-sidebar-wave {
+        display: none;
+    }
+
+    .cair-topbar {
+        padding: 13px;
+    }
+
+    .cair-hospital-brand h2 {
+        font-size: 14px;
+    }
+
+    .cair-hospital-brand p {
+        font-size: 10px;
+    }
+
+    .cair-hospital-brand-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .cair-online-status {
+        font-size: 0;
+        padding: 10px;
+    }
+
+    .cair-online-status span {
+        width: 9px;
+        height: 9px;
+    }
+
+    .cair-profile {
+        display: none;
+    }
+
+    .cair-dashboard-content {
+        padding: 14px 10px;
+    }
+
+    .cair-stats-grid {
+        gap: 9px;
+    }
+
+    .cair-stat-card {
+        min-height: 80px;
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .cair-stat-icon {
+        width: 39px;
+        min-width: 39px;
+        height: 39px;
+    }
+
+    .cair-stat-icon svg {
+        width: 22px;
+    }
+
+    .cair-stat-card h2 {
+        font-size: 21px;
+    }
+
+    .cair-stat-card p {
+        font-size: 10px;
+    }
+
+    .cair-emergency-body {
+        grid-template-columns: 1fr;
+    }
+
+    .cair-accident-visual {
+        min-height: 125px;
+    }
+
+    .cair-accident-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cair-info-item {
+        gap: 6px;
+    }
+
+    .cair-info-item strong {
+        font-size: 10px;
+    }
+
+    .cair-emergency-actions {
+        flex-direction: column;
+    }
+
+    .cair-emergency-actions button {
+        width: 100%;
+    }
+
+    .cair-nearest-hospital {
+        flex-wrap: wrap;
+    }
+
+    .cair-timeline {
+        padding: 20px 5px;
+    }
+
+    .cair-timeline-step strong {
+        font-size: 9px;
+    }
+
+    .cair-timeline-step small {
+        font-size: 9px;
+    }
+
+    .cair-timeline-icon {
+        width: 31px;
+        height: 31px;
+    }
+
+    .cair-timeline::before {
+        top: 41px;
+    }
+
+    .cair-ambulance-content {
+        flex-wrap: wrap;
+    }
+
+    .cair-dashboard-footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}

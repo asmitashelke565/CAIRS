@@ -1,4 +1,6 @@
+
 import React, { useEffect, useState } from "react";
+
 import {
   ArrowLeft,
   MapPin,
@@ -7,13 +9,18 @@ import {
   Map,
   Siren,
   User,
+  AlertTriangle,
+  Info
 } from "lucide-react";
 
 import "../styles/RiskMap.css";
 
 function RiskMap() {
   const [location, setLocation] = useState(null);
+  const [riskLevel] = useState(null);
+  const [riskAreas] = useState([]);
 
+  // Load saved GPS location
   useEffect(() => {
     const savedLocation = localStorage.getItem("cairLocation");
 
@@ -22,10 +29,14 @@ function RiskMap() {
         const parsedLocation = JSON.parse(savedLocation);
 
         if (
-          parsedLocation.latitude !== undefined &&
-          parsedLocation.longitude !== undefined
+          Number.isFinite(Number(parsedLocation.latitude)) &&
+          Number.isFinite(Number(parsedLocation.longitude))
         ) {
-          setLocation(parsedLocation);
+          setLocation({
+            ...parsedLocation,
+            latitude: Number(parsedLocation.latitude),
+            longitude: Number(parsedLocation.longitude)
+          });
         }
       } catch (error) {
         console.error("Location data error:", error);
@@ -33,18 +44,34 @@ function RiskMap() {
     }
   }, []);
 
+  // Open current location in Google Maps
   const handleNavigation = () => {
     if (!location) {
       alert(
-        "Actual location not available. Please go to Profile → Location Permission and allow location access."
+        "Actual location not available. Please allow location access from Profile."
       );
       return;
     }
 
     window.open(
       `https://www.google.com/maps/search/?api=1&query=${location.latitude},${location.longitude}`,
-      "_blank"
+      "_blank",
+      "noopener,noreferrer"
     );
+  };
+
+  // Get risk color
+  const getRiskClass = (level) => {
+    switch (level) {
+      case "LOW":
+        return "low";
+      case "MEDIUM":
+        return "medium";
+      case "HIGH":
+        return "high";
+      default:
+        return "unknown";
+    }
   };
 
   return (
@@ -56,17 +83,17 @@ function RiskMap() {
         <button
           className="risk-back-button"
           onClick={() => window.history.back()}
+          aria-label="Go back"
         >
           <ArrowLeft size={22} />
         </button>
 
         <div>
           <h1>CAIR Risk Map</h1>
-          <p>Real-time area risk monitoring</p>
+          <p>Area Risk Monitoring</p>
         </div>
 
       </div>
-
 
       {/* Map */}
       <div className="map-card">
@@ -78,7 +105,20 @@ function RiskMap() {
             <iframe
               title="Your Actual Location"
               className="real-map"
-              src={`https://www.openstreetmap.org/export/embed.html?bbox=${location.longitude - 0.015},${location.latitude - 0.015},${location.longitude + 0.015},${location.latitude + 0.015}&layer=mapnik&marker=${location.latitude},${location.longitude}`}
+              src={`https://www.openstreetmap.org/export/embed.html?bbox=${
+                location.longitude - 0.015
+              },${
+                location.latitude - 0.015
+              },${
+                location.longitude + 0.015
+              },${
+                location.latitude + 0.015
+              }&layer=mapnik&marker=${
+                location.latitude
+              },${
+                location.longitude
+              }`}
+              loading="lazy"
             />
 
             <div className="actual-location-badge">
@@ -90,31 +130,22 @@ function RiskMap() {
 
         ) : (
 
-          <div className="fake-map">
+          <div className="map-unavailable">
 
-            <div className="risk-marker high marker-1">📍</div>
-            <div className="risk-marker high marker-2">📍</div>
+            <MapPin size={45} />
 
-            <div className="risk-marker medium marker-3">📍</div>
-            <div className="risk-marker medium marker-4">📍</div>
+            <h3>Location Not Available</h3>
 
-            <div className="risk-marker low marker-5">📍</div>
-            <div className="risk-marker low marker-6">📍</div>
-
-            {/* Current Location */}
-            <div className="current-location">
-              <div className="location-pulse"></div>
-              <div className="location-dot"></div>
-            </div>
-
-            <div className="map-city">Pune</div>
+            <p>
+              Please enable location permission
+              from your Profile settings.
+            </p>
 
           </div>
 
         )}
 
-
-        {/* Legend */}
+        {/* Map Legend */}
         <div className="map-legend">
 
           <div>
@@ -136,7 +167,6 @@ function RiskMap() {
 
       </div>
 
-
       {/* Current Location */}
       <div className="location-info-card">
 
@@ -149,13 +179,14 @@ function RiskMap() {
           <h3>Current Location</h3>
 
           {location ? (
+
             <>
               <p>
-                Latitude: {location.latitude}
+                Latitude: {location.latitude.toFixed(6)}
               </p>
 
               <p>
-                Longitude: {location.longitude}
+                Longitude: {location.longitude.toFixed(6)}
               </p>
 
               {location.accuracy && (
@@ -164,10 +195,11 @@ function RiskMap() {
                 </p>
               )}
             </>
+
           ) : (
-            <p>
-              Location not available
-            </p>
+
+            <p>Location not available</p>
+
           )}
 
         </div>
@@ -175,70 +207,84 @@ function RiskMap() {
         <button
           className="navigate-button"
           onClick={handleNavigation}
+          aria-label="Open location in Google Maps"
         >
-          <Navigation size={18} />
+          <Navigation size={20} />
         </button>
 
       </div>
 
-
-      {/* Risk Level */}
-      <div className="risk-level-card">
+      {/* Current Risk Level */}
+      <div
+        className={`risk-level-card ${getRiskClass(riskLevel)}`}
+      >
 
         <div>
           <p>Current Risk Level</p>
-          <h2>HIGH</h2>
+
+          <h2>
+            {riskLevel || "DATA NOT AVAILABLE"}
+          </h2>
+
+          <small>
+            {riskLevel
+              ? "Based on available risk information"
+              : "Verified area risk data is not available yet"}
+          </small>
         </div>
 
         <div className="risk-warning">
-          ⚠️
+          {riskLevel ? (
+            <AlertTriangle size={32} />
+          ) : (
+            <Info size={32} />
+          )}
         </div>
 
       </div>
-
 
       {/* Risk Areas */}
       <div className="risk-area-card">
 
-        <h2>High Risk Areas</h2>
+        <h2>Risk Areas</h2>
 
-        <div className="risk-area-item">
+        {riskAreas.length > 0 ? (
 
-          <span className="area-dot high"></span>
+          riskAreas.map((area, index) => (
 
-          <div>
-            <strong>Heavy Traffic Zone</strong>
-            <p>High vehicle congestion</p>
+            <div className="risk-area-item" key={area.id || index}>
+
+              <span
+                className={`area-dot ${getRiskClass(area.riskLevel)}`}
+              ></span>
+
+              <div>
+                <strong>{area.name}</strong>
+                <p>{area.description}</p>
+                <small>
+                  Risk Level: {area.riskLevel}
+                </small>
+              </div>
+
+            </div>
+
+          ))
+
+        ) : (
+
+          <div className="no-risk-data">
+            <Info size={22} />
+
+            <p>
+              No verified risk area information available.
+              Risk information will appear when actual
+              accident and area data is connected.
+            </p>
           </div>
 
-        </div>
-
-
-        <div className="risk-area-item">
-
-          <span className="area-dot high"></span>
-
-          <div>
-            <strong>Flood Prone Area</strong>
-            <p>Weather risk detected</p>
-          </div>
-
-        </div>
-
-
-        <div className="risk-area-item">
-
-          <span className="area-dot medium"></span>
-
-          <div>
-            <strong>Accident Prone Road</strong>
-            <p>Moderate accident risk</p>
-          </div>
-
-        </div>
+        )}
 
       </div>
-
 
       {/* Bottom Navigation */}
       <div className="bottom-navigation">
@@ -250,12 +296,10 @@ function RiskMap() {
           <span>Home</span>
         </button>
 
-
         <button className="active">
           <Map size={20} />
           <span>Risk Map</span>
         </button>
-
 
         <button
           onClick={() => (window.location.href = "/sos")}
@@ -263,7 +307,6 @@ function RiskMap() {
           <Siren size={20} />
           <span>Emergency</span>
         </button>
-
 
         <button
           onClick={() => (window.location.href = "/profile")}
