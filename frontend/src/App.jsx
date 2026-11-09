@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { LanguageProvider } from "./context/LanguageContext";
 
 import AccidentDetection from "./components/AccidentDetection";
+import AIAssistant from "./components/AIAssistant";
+
 import HospitalEmergencyDashboard from "./pages/HospitalEmergencyDashboard";
 
 import Landing from "./pages/landing";
@@ -25,75 +27,52 @@ import PrivacySecurity from "./pages/PrivacySecurity";
 import AboutCAIR from "./pages/AboutCAIR";
 
 function App() {
-    return (
-        <LanguageProvider>
-            <BrowserRouter>
-                <Routes>
+  return (
+    <LanguageProvider>
+      <BrowserRouter>
+        <Routes>
+          {/* Main pages */}
+          <Route path="/" element={<Landing />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/dashboard" element={<Dashboard />} />
 
-                    {/* Main pages */}
-                    <Route path="/" element={<Landing />} />
-                    <Route path="/login" element={<Login />} />
-                    <Route path="/register" element={<Register />} />
-                    <Route path="/dashboard" element={<Dashboard />} />
+          {/* Accident Detection */}
+          <Route path="/accident-detection" element={<AccidentDetection />} />
 
-                    {/* Accident Detection */}
-                    <Route
-                        path="/accident-detection"
-                        element={<AccidentDetection />}
-                    />
+          {/* Emergency and Safety */}
+          <Route path="/sos" element={<SOS />} />
+          <Route path="/risk-map" element={<RiskMap />} />
+          <Route path="/risk-prediction" element={<RiskPrediction />} />
+          <Route path="/emergency-contacts" element={<EmergencyContacts />} />
 
-                    {/* Emergency and Safety */}
-                    <Route path="/sos" element={<SOS />} />
-                    <Route path="/risk-map" element={<RiskMap />} />
-                    <Route
-                        path="/risk-prediction"
-                        element={<RiskPrediction />}
-                    />
-                    <Route
-                        path="/emergency-contacts"
-                        element={<EmergencyContacts />}
-                    />
+          {/* User and Vehicle */}
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/vehicle-details" element={<VehicleDetails />} />
 
-                    {/* User and Vehicle */}
-                    <Route path="/profile" element={<Profile />} />
-                    <Route
-                        path="/vehicle-details"
-                        element={<VehicleDetails />}
-                    />
+          {/* Hospital and Admin */}
+          <Route path="/hospitals" element={<Hospital />} />
+          <Route
+            path="/hospital-emergency"
+            element={<HospitalEmergencyDashboard />}
+          />
+          <Route path="/admin/emergency" element={<AdminEmergency />} />
 
-                    {/* Hospital and Admin */}
-                    <Route path="/hospitals" element={<Hospital />} />
-                    <Route
-                        path="/hospital-emergency"
-                        element={<HospitalEmergencyDashboard />}
-                    />
-                    <Route
-                        path="/admin/emergency"
-                        element={<AdminEmergency />}
-                    />
+          {/* Settings */}
+          <Route
+            path="/notification-settings"
+            element={<NotificationSettings />}
+          />
+          <Route path="/language-settings" element={<LanguageSettings />} />
+          <Route path="/privacy-security" element={<PrivacySecurity />} />
+          <Route path="/about-cair" element={<AboutCAIR />} />
+        </Routes>
 
-                    {/* Settings */}
-                    <Route
-                        path="/notification-settings"
-                        element={<NotificationSettings />}
-                    />
-                    <Route
-                        path="/language-settings"
-                        element={<LanguageSettings />}
-                    />
-                    <Route
-                        path="/privacy-security"
-                        element={<PrivacySecurity />}
-                    />
-                    <Route
-                        path="/about-cair"
-                        element={<AboutCAIR />}
-                    />
-
-                </Routes>
-            </BrowserRouter>
-        </LanguageProvider>
-    );
+        {/* Floating Nugen AI Chatbot */}
+        <AIAssistant />
+      </BrowserRouter>
+    </LanguageProvider>
+  );
 }
 
 export default App;
